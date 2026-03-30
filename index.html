@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mi página</title>
+    </head>
+    <body>
+        <header>
+            <h1>Mi sitio web</h1>
+            <h2>Sobre mí</h2>
+            <p>Este es mi sitio web</p>
+        </header>
+        <main>
+            <h2>Mis intereses</h2>
+            <ul>
+                <li>Programación</li>
+                <li>Música</li>
+                <li>otros...</li>
+            </ul>
+            <a href="https://pixabay.com/es/videos/" target="_blank">Mi página
+                favorita</a><br>
+            <img src="assets/stocksnap-laptop-2620118_1920.jpg"
+                alt="Imagen código"
+                width="400">
+            <br>
+            <audio controls>
+                <source src="./assets/sonido.mp3">
+            </audio>
+            <br>
+            <video controls width="300">
+                <source src="./assets/video.mp4">
+            </video>
+            <br>
+            <!-- <iframe width="1020" height="459" src="https://www.youtube.com/embed/q392mSz4VeY?list=RDq392mSz4VeY" title="Imagine Dragons - Wake Up (Official Music Video)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+            <iframe width="600" height="400"
+                src="https://www.youtube.com/embed/CtcteMYIpzI?list=RDCtcteMYIpzI"
+                title="Hearts Burn in Silence — Imagine Dragons ✖ Sia - Inspired Emotional Pop Anthem Music Video Ai:"
+                frameborder="0"></iframe>
+
+            <iframe width="265" height="548"
+                src="https://www.youtube.com/embed/BbZk0uFlETY"
+                title="baile con los pies shuffle" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+            <br><br>
+            <embed src="./assets/Programación III.pdf" width="800"
+                height="800"><br>
+            <object data="./assets/Programación III.pdf" type>
+                Su navegador no soporta PDF
+            </object>
+            <br>
+            <canvas id="canvas" width="400" height="400"
+                style="border: 1px solid black"></canvas>
+            <script>
+                const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let dibujando = false;
+
+canvas.addEventListener("mousedown", () => {
+  dibujando = true;
+  ctx.beginPath();
+});
+
+canvas.addEventListener("mouseup", () => {
+  dibujando = false;
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  if (!dibujando) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  ctx.lineTo(x, y);
+  ctx.stroke();
+});
+ </script>
+        </main>
+    </body>
+</html>
